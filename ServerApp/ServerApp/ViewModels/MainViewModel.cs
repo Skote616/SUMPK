@@ -92,7 +92,7 @@ namespace ServerApp.ViewModels
 
         private void InitializeAutoRefresh ()
         {
-            _autoRefreshTimer = new Timer(15000); // 15 секунд
+            _autoRefreshTimer = new Timer(60000);
             _autoRefreshTimer.Elapsed += async (s, e) => await AutoRefreshMetrics( );
             _autoRefreshTimer.AutoReset = true;
         }
@@ -264,22 +264,71 @@ namespace ServerApp.ViewModels
             {
                 await Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    MessageBox.Show($"Запрос на помощь от {computer.Name} ({computer.IP})",
-                        "Запрос помощи",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    // Показываем всплывающее окно с запросом помощи
+                    var result = MessageBox.Show(
+                        $"Запрос на помощь от пользователя!\n\n" +
+                        $"Компьютер: {computer.Name}\n" +
+                        $"IP: {computer.IP}\n" +
+                        $"Время: {DateTime.Now:HH:mm:ss}\n\n" +
+                        $"Что делаем?",
+                        "СРОЧНО: Запрос на помощь",
+                        MessageBoxButton.YesNoCancel,
+                        MessageBoxImage.Warning,
+                        MessageBoxResult.Yes);
+
+                    if (result == MessageBoxResult.Yes)
+                    {
+                        // Автоматически подключаемся к компьютеру
+                        SelectedComputer = computer;
+
+                        // Показываем уведомление
+                        ShowNotification("Запрос помощи",
+                            $"Подключено к {computer.Name} для оказания помощи");
+                    }
+                });
+            }
+            else if (message.StartsWith("CLIENT_INFO:"))
+            {
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    try
+                    {
+                        var infoJson = message.Substring(12);
+                        var info = JsonSerializer.Deserialize<dynamic>(infoJson);
+
+                        // Обновляем информацию о клиенте
+                        computer.Name = $"{info.MachineName} ({Environment.UserName})";
+                        computer.AdditionalInfo = $"ОС: {info.OSVersion}, CPU: {info.ProcessorCount} ядер, RAM: {info.MemoryGB} ГБ";
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.WriteLine($"Ошибка десериализации информации о клиенте: {ex.Message}");
+                    }
                 });
             }
             else if (message.StartsWith("CMD_RESULT:"))
             {
-                var result = message.Substring(10);
+                var result = message.Substring(11);
                 await Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    MessageBox.Show($"Результат команды от {computer.Name}:\n\n{result}",
-                        "Результат выполнения",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    // Показываем результат выполнения команды
+                    ShowNotification("Результат команды",
+                        $"Команда выполнена на {computer.Name}\n\n{result}");
                 });
+            }
+        }
+
+        // Метод для показа уведомлений
+        private void ShowNotification (string title, string message)
+        {
+            try
+            {
+                MessageBox.Show(message, title,
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Ошибка показа уведомления: {ex.Message}");
             }
         }
 
@@ -426,142 +475,6 @@ namespace ServerApp.ViewModels
                         MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
-        }
-    }
-
-    // Вспомогательные классы
-    public class ComputerInfo :ViewModelBase
-    {
-        private string _name;
-        private string _ip;
-        private string _status = "Ожидание";
-        private double _cpu;
-        private double _ram;
-        private int _processCount;
-        private DateTime _lastUpdate;
-        private string _uptime = "0:00:00";
-        private ObservableCollection<ProcessInfo> _processes = new ObservableCollection<ProcessInfo>( );
-
-        public string Name
-        {
-            get => _name;
-            set => SetProperty(ref _name, value);
-        }
-
-        public string IP
-        {
-            get => _ip;
-            set => SetProperty(ref _ip, value);
-        }
-
-        public string Status
-        {
-            get => _status;
-            set => SetProperty(ref _status, value);
-        }
-
-        public double CPU
-        {
-            get => _cpu;
-            set => SetProperty(ref _cpu, value);
-        }
-
-        public double RAM
-        {
-            get => _ram;
-            set => SetProperty(ref _ram, value);
-        }
-
-        public int ProcessCount
-        {
-            get => _processCount;
-            set => SetProperty(ref _processCount, value);
-        }
-
-        public DateTime LastUpdate
-        {
-            get => _lastUpdate;
-            set => SetProperty(ref _lastUpdate, value);
-        }
-
-        public string Uptime
-        {
-            get => _uptime;
-            set => SetProperty(ref _uptime, value);
-        }
-
-        public ObservableCollection<ProcessInfo> Processes
-        {
-            get => _processes;
-            set => SetProperty(ref _processes, value);
-        }
-
-        // Не привязывается к UI, используется для отправки команд
-        public StreamWriter Writer { get; set; }
-    }
-
-    public class SystemMetrics
-    {
-        public double CPU { get; set; }
-        public double RAM { get; set; }
-        public int ProcessCount { get; set; }
-        public List<ProcessInfo> Processes { get; set; } = new List<ProcessInfo>( );
-    }
-
-    public class ProcessInfo :ViewModelBase
-    {
-        private int _id;
-        private string _name;
-        private double _cpu;
-        private double _memoryMB;
-        private string _path;
-
-        public int Id
-        {
-            get => _id;
-            set => SetProperty(ref _id, value);
-        }
-
-        public string Name
-        {
-            get => _name;
-            set => SetProperty(ref _name, value);
-        }
-
-        public double CPU
-        {
-            get => _cpu;
-            set => SetProperty(ref _cpu, value);
-        }
-
-        public double MemoryMB
-        {
-            get => _memoryMB;
-            set => SetProperty(ref _memoryMB, value);
-        }
-
-        public string Path
-        {
-            get => _path;
-            set => SetProperty(ref _path, value);
-        }
-    }
-
-    public class RemoteCommand :ViewModelBase
-    {
-        private string _name;
-        private string _code;
-
-        public string Name
-        {
-            get => _name;
-            set => SetProperty(ref _name, value);
-        }
-
-        public string Code
-        {
-            get => _code;
-            set => SetProperty(ref _code, value);
         }
     }
 }

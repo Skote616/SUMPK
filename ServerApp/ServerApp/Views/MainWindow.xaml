@@ -6,7 +6,7 @@
         xmlns:viewmodel="clr-namespace:ServerApp.ViewModels"
         Title="СУМПК - Сервер удаленного мониторинга" 
         Height="650" 
-        Width="900"
+        Width="1000"
         WindowStartupLocation="CenterScreen">
 
     <Window.DataContext>
@@ -139,6 +139,15 @@
                         </GridViewColumn>
                         <GridViewColumn Header="Процессы" DisplayMemberBinding="{Binding ProcessCount}" Width="80"/>
                         <GridViewColumn Header="Время работы" DisplayMemberBinding="{Binding Uptime}" Width="100"/>
+                        <GridViewColumn Header="Информация" Width="200">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding AdditionalInfo}" 
+                       ToolTip="{Binding AdditionalInfo}"
+                       TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                     </GridView>
                 </ListView.View>
             </ListView>

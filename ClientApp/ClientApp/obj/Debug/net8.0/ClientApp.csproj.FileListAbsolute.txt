@@ -26,3 +26,4 @@ C:\Users\pc\Desktop\Новая папка (2)\ClientApp\ClientApp\obj\Debug\net8
 C:\Users\pc\Desktop\Новая папка (2)\ClientApp\ClientApp\obj\Debug\net8.0\ClientApp.pdb
 C:\Users\pc\Desktop\Новая папка (2)\ClientApp\ClientApp\obj\Debug\net8.0\ClientApp.genruntimeconfig.cache
 C:\Users\pc\Desktop\Новая папка (2)\ClientApp\ClientApp\obj\Debug\net8.0\ref\ClientApp.dll
+C:\Users\pc\Desktop\Новая папка (2)\ClientApp\ClientApp\obj\Debug\net8.0\ClientApp.sourcelink.json

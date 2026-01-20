@@ -61,7 +61,7 @@ namespace ServerApp.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/ServerApp;V1.0.0.0;component/views/processselectiondialog.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/ServerApp;component/views/processselectiondialog.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\ProcessSelectionDialog.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

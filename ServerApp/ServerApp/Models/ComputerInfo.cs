@@ -14,10 +14,13 @@ namespace ServerApp.Models
     {
         private string _name;
         private string _ip;
-        private string _status = "Отключен";
+        private string _status = "Ожидание";
         private double _cpu;
         private double _ram;
         private int _processCount;
+        private DateTime _lastUpdate;
+        private string _uptime = "0:00:00";
+        private string _additionalInfo;
         private ObservableCollection<ProcessInfo> _processes = new ObservableCollection<ProcessInfo>( );
 
         public string Name
@@ -56,14 +59,30 @@ namespace ServerApp.Models
             set => SetProperty(ref _processCount, value);
         }
 
+        public DateTime LastUpdate
+        {
+            get => _lastUpdate;
+            set => SetProperty(ref _lastUpdate, value);
+        }
+
+        public string Uptime
+        {
+            get => _uptime;
+            set => SetProperty(ref _uptime, value);
+        }
+
+        public string AdditionalInfo
+        {
+            get => _additionalInfo;
+            set => SetProperty(ref _additionalInfo, value);
+        }
+
         public ObservableCollection<ProcessInfo> Processes
         {
             get => _processes;
             set => SetProperty(ref _processes, value);
         }
 
-        // Эти свойства не используются в привязках, но нужны для работы
-        public TcpClient Client { get; set; }
         public StreamWriter Writer { get; set; }
     }
 }

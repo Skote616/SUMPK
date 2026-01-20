@@ -5,6 +5,7 @@ using System.Linq;
 using System.Management;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
+using System.Security.Principal;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
@@ -16,8 +17,10 @@ namespace ClientApp
         private static TcpClient _client;
         private static bool _isRunning = true;
         private static PerformanceCounter _cpuCounter;
-        private static Dictionary<int, PerformanceCounter> _processCpuCounters = new Dictionary<int, PerformanceCounter>( );
         private static Timer _metricsTimer;
+        private static bool _isRunningAsAdmin = false;
+        private static ManualResetEvent _helpRequestEvent = new ManualResetEvent(false);
+        private static Dictionary<int, ProcessInfoExtended> _processCache = new Dictionary<int, ProcessInfoExtended>( );
 
         [DllImport("kernel32.dll")]
         static extern IntPtr GetConsoleWindow ();
@@ -25,53 +28,85 @@ namespace ClientApp
         [DllImport("user32.dll")]
         static extern bool ShowWindow (IntPtr hWnd, int nCmdShow);
 
+        [DllImport("user32.dll", SetLastError = true)]
+        static extern IntPtr FindWindow (string lpClassName, string lpWindowName);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        static extern bool SetForegroundWindow (IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        static extern bool MessageBox (int hWnd, string text, string caption, uint type);
+
         const int SW_HIDE = 0;
         const int SW_SHOW = 5;
+        const int MB_OK = 0x00000000;
+        const int MB_ICONINFORMATION = 0x00000040;
 
         static void Main (string [ ] args)
         {
-            // Скрываем консольное окно (работает в фоновом режиме)
-            var handle = GetConsoleWindow( );
-            ShowWindow(handle, SW_HIDE);
-
             Console.Title = "Клиент СУМПК";
             Console.WriteLine("=== Клиент системы удаленного мониторинга ПК ===");
+
+            _isRunningAsAdmin = IsRunningAsAdministrator( );
+            Console.WriteLine($"Запуск от администратора: {_isRunningAsAdmin}");
             Console.WriteLine( );
 
             try
             {
                 _cpuCounter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
-                _cpuCounter.NextValue( ); // Первое чтение всегда 0
+                _cpuCounter.NextValue( );
             }
             catch
             {
                 Console.WriteLine("Внимание: Не удалось инициализировать счетчик ЦП");
             }
 
-            //Поменять при демонстрации
+            Thread helpThread = new Thread(HelpRequestThread);
+            helpThread.IsBackground = true;
+            helpThread.Start( );
+
+            //Менять для подключения
             string serverIp = "127.0.0.1";
 
             ConnectToServer(serverIp);
 
-            // Таймер для отправки метрик каждые 15 секунд
-            _metricsTimer = new Timer(SendMetrics, null, 0, 15000);
+            _metricsTimer = new Timer(SendMetrics, null, 0, 30000);
 
-            Console.WriteLine("\n=== Система запущена в фоновом режиме ===");
-            Console.WriteLine("Для управления используйте серверное приложение");
-            Console.WriteLine("Для выхода нажмите Ctrl+C\n");
+            Console.WriteLine("\n=== Управление ===");
+            Console.WriteLine("Нажмите 'F9' для отправки запроса на помощь");
+            Console.WriteLine("Нажмите 'Q' для выхода");
+            Console.WriteLine("=================\n");
 
-            // Основной цикл обработки команд от сервера
+            // Основной цикл
             while (_isRunning)
             {
                 try
                 {
+                    if (Console.KeyAvailable)
+                    {
+                        var key = Console.ReadKey(true);
+                        switch (key.Key)
+                        {
+                            case ConsoleKey.F9:
+                                SendHelpRequest( );
+                                break;
+                            case ConsoleKey.T:
+                                TestProcessKill( );
+                                break;
+                            case ConsoleKey.Q:
+                                _isRunning = false;
+                                Console.WriteLine("Завершение работы...");
+                                break;
+                        }
+                    }
+
                     if (_client?.Connected == true)
                     {
                         CheckServerCommands( );
                     }
                     else
                     {
-                        Console.WriteLine("Соединение потеряно. Попытка переподключения...");
+                        Console.WriteLine("Соединение потеряно. Попытка переподключения через 5 секунд...");
                         Thread.Sleep(5000);
                         ConnectToServer(serverIp);
                     }
@@ -81,10 +116,60 @@ namespace ClientApp
                     Console.WriteLine($"Ошибка: {ex.Message}");
                 }
 
-                Thread.Sleep(1000);
+                Thread.Sleep(100);
             }
 
             Disconnect( );
+            Console.WriteLine("Клиент завершил работу. Нажмите любую клавишу...");
+            Console.ReadKey( );
+        }
+
+        static void HelpRequestThread ()
+        {
+            while (_isRunning)
+            {
+                try
+                {
+                    if (_helpRequestEvent.WaitOne(1000))
+                    {
+                        _helpRequestEvent.Reset( );
+
+                        ShowHelpNotification( );
+                    }
+                }
+                catch { }
+            }
+        }
+
+        static void ShowHelpNotification ()
+        {
+            try
+            {
+                MessageBox(0,
+                    "Запрос на помощь отправлен администратору. Ожидайте помощи.",
+                    "СУМПК - Запрос помощи",
+                    MB_OK | MB_ICONINFORMATION);
+            }
+            catch
+            {
+                Console.WriteLine("\n[ЗАПРОС НА ПОМОЩЬ] Отправлен администратору!");
+                Console.Beep(1000, 500);
+                Console.Beep(1500, 500);
+            }
+        }
+
+        static bool IsRunningAsAdministrator ()
+        {
+            try
+            {
+                var identity = WindowsIdentity.GetCurrent( );
+                var principal = new WindowsPrincipal(identity);
+                return principal.IsInRole(WindowsBuiltInRole.Administrator);
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         static void ConnectToServer (string serverIp)
@@ -92,15 +177,59 @@ namespace ClientApp
             try
             {
                 Console.WriteLine($"Подключаюсь к серверу {serverIp}:12345...");
+                _client?.Close( );
                 _client = new TcpClient( );
                 _client.Connect(serverIp, 12345);
-                Console.WriteLine("✓ Успешно подключено к серверу");
+                Console.WriteLine("Успешно подключено к серверу");
+
+                // Отправляем информацию о клиенте
+                SendClientInfo( );
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"✗ Ошибка подключения: {ex.Message}");
-                Thread.Sleep(5000);
+                Console.WriteLine($"Ошибка подключения: {ex.Message}");
             }
+        }
+
+        static void SendClientInfo ()
+        {
+            try
+            {
+                var info = new
+                {
+                    MachineName = Environment.MachineName,
+                    UserName = Environment.UserName,
+                    OSVersion = Environment.OSVersion.ToString( ),
+                    IsAdmin = _isRunningAsAdmin,
+                    ProcessorCount = Environment.ProcessorCount,
+                    MemoryGB = Math.Round(GetTotalMemoryGB( ), 2)
+                };
+
+                var infoJson = JsonSerializer.Serialize(info);
+                SendMessage($"CLIENT_INFO:{infoJson}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка отправки информации о клиенте: {ex.Message}");
+            }
+        }
+
+        static double GetTotalMemoryGB ()
+        {
+            try
+            {
+                using (var searcher = new ManagementObjectSearcher("SELECT TotalPhysicalMemory FROM Win32_ComputerSystem"))
+                {
+                    foreach (ManagementObject obj in searcher.Get( ))
+                    {
+                        var totalBytes = Convert.ToUInt64(obj [ "TotalPhysicalMemory" ]);
+                        return Math.Round(totalBytes / 1024.0 / 1024.0 / 1024.0, 2);
+                    }
+                }
+            }
+            catch { }
+
+            return 0;
         }
 
         static void SendMetrics (object state)
@@ -139,32 +268,9 @@ namespace ClientApp
                 // Загрузка ОЗУ
                 metrics.RAM = GetMemoryUsage( );
 
-                // Сбор информации о процессах
-                var processList = Process.GetProcesses( );
-                metrics.ProcessCount = processList.Length;
-
-                // Собираем детальную информацию о процессах
-                foreach (var process in processList.Take(50)) // Ограничиваем количество
-                {
-                    try
-                    {
-                        var processInfo = new ProcessInfo
-                        {
-                            Id = process.Id,
-                            Name = process.ProcessName,
-                            MemoryMB = Math.Round(process.WorkingSet64 / 1024.0 / 1024.0, 2),
-                            CPU = GetProcessCpuUsage(process.Id),
-                            Path = GetProcessPath(process)
-                        };
-
-                        processes.Add(processInfo);
-                    }
-                    catch
-                    {
-                        // Пропускаем процессы, к которым нет доступа
-                    }
-                }
-
+                // Собираем процессы
+                processes = GetAllProcesses( );
+                metrics.ProcessCount = processes.Count;
                 metrics.Processes = processes;
             }
             catch (Exception ex)
@@ -175,20 +281,71 @@ namespace ClientApp
             return metrics;
         }
 
-        static double GetProcessCpuUsage (int processId)
+        static List<ProcessInfo> GetAllProcesses ()
+        {
+            var allProcesses = new List<ProcessInfo>( );
+
+            try
+            {
+                var processes = Process.GetProcesses( );
+
+                foreach (var process in processes)
+                {
+                    try
+                    {
+                        if (process.Id == 0) continue;
+
+                        var processInfo = new ProcessInfo
+                        {
+                            Id = process.Id,
+                            Name = process.ProcessName,
+                            MemoryMB = Math.Round(process.WorkingSet64 / 1024.0 / 1024.0, 2),
+                            CPU = GetProcessCpuUsage(process),
+                            Path = GetProcessPath(process),
+                            User = GetProcessUser(process),
+                            SessionId = process.SessionId
+                        };
+
+                        allProcesses.Add(processInfo);
+                    }
+                    catch (Exception ex)
+                    {
+                        if (!ex.Message.Contains("Access is denied"))
+                        {
+                            Console.WriteLine($"Ошибка обработки процесса {process.ProcessName}: {ex.Message}");
+                        }
+                    }
+                }
+
+                return allProcesses
+                    .OrderByDescending(p => p.MemoryMB)
+                    .Take(100)
+                    .ToList( );
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка получения процессов: {ex.Message}");
+                return allProcesses;
+            }
+        }
+
+        static double GetProcessCpuUsage (Process process)
         {
             try
             {
-                if (!_processCpuCounters.ContainsKey(processId))
-                {
-                    var process = Process.GetProcessById(processId);
-                    var counter = new PerformanceCounter("Process", "% Processor Time", process.ProcessName);
-                    counter.NextValue( ); // Первое чтение всегда 0
-                    _processCpuCounters [ processId ] = counter;
-                }
+                var startTime = DateTime.Now;
+                var startCpuUsage = process.TotalProcessorTime;
 
-                Thread.Sleep(100); // Небольшая пауза для аккуратного измерения
-                return Math.Round(_processCpuCounters [ processId ].NextValue( ) / Environment.ProcessorCount, 2);
+                Thread.Sleep(500);
+
+                var endTime = DateTime.Now;
+                var endCpuUsage = process.TotalProcessorTime;
+
+                var cpuUsedMs = (endCpuUsage - startCpuUsage).TotalMilliseconds;
+                var totalMsPassed = (endTime - startTime).TotalMilliseconds;
+                var cpuUsageTotal = cpuUsedMs / (Environment.ProcessorCount * totalMsPassed);
+
+                return Math.Round(cpuUsageTotal * 100, 2);
             }
             catch
             {
@@ -208,20 +365,42 @@ namespace ClientApp
             }
         }
 
+        static string GetProcessUser (Process process)
+        {
+            try
+            {
+                var query = $"SELECT * FROM Win32_Process WHERE ProcessId = {process.Id}";
+                using (var searcher = new ManagementObjectSearcher(query))
+                {
+                    foreach (ManagementObject mo in searcher.Get( ))
+                    {
+                        var ownerInfo = new object [ 2 ];
+                        mo.InvokeMethod("GetOwner", ownerInfo);
+                        return $"{ownerInfo [ 1 ]}\\{ownerInfo [ 0 ]}";
+                    }
+                }
+            }
+            catch { }
+
+            return "SYSTEM";
+        }
+
         static double GetMemoryUsage ()
         {
             try
             {
-                var searcher = new ManagementObjectSearcher("SELECT TotalVisibleMemorySize, FreePhysicalMemory FROM Win32_OperatingSystem");
-                foreach (ManagementObject obj in searcher.Get( ))
+                using (var searcher = new ManagementObjectSearcher("SELECT TotalVisibleMemorySize, FreePhysicalMemory FROM Win32_OperatingSystem"))
                 {
-                    var total = Convert.ToUInt64(obj [ "TotalVisibleMemorySize" ]);
-                    var free = Convert.ToUInt64(obj [ "FreePhysicalMemory" ]);
-
-                    if (total > 0)
+                    foreach (ManagementObject obj in searcher.Get( ))
                     {
-                        var used = total - free;
-                        return Math.Round((double) used / total * 100, 1);
+                        var total = Convert.ToUInt64(obj [ "TotalVisibleMemorySize" ]);
+                        var free = Convert.ToUInt64(obj [ "FreePhysicalMemory" ]);
+
+                        if (total > 0)
+                        {
+                            var used = total - free;
+                            return Math.Round((double) used / total * 100, 1);
+                        }
                     }
                 }
             }
@@ -241,9 +420,50 @@ namespace ClientApp
                 var writer = new StreamWriter(stream, Encoding.UTF8) { AutoFlush = true };
                 writer.WriteLine(message);
             }
-            catch
+            catch (Exception ex)
             {
-                // Игнорируем ошибки отправки
+                Console.WriteLine($"Ошибка отправки сообщения: {ex.Message}");
+            }
+        }
+
+        static void SendHelpRequest ()
+        {
+            try
+            {
+                SendMessage("HELP_REQUEST");
+                Console.WriteLine("\nЗапрос на помощь отправлен серверу");
+                Console.WriteLine("Администратор уведомлен и скоро свяжется с вами.");
+
+                // Активируем событие запроса помощи
+                _helpRequestEvent.Set( );
+
+                // Звуковое уведомление
+                Console.Beep(1000, 300);
+                Console.Beep(1200, 300);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка отправки запроса: {ex.Message}");
+            }
+        }
+
+        static void TestProcessKill ()
+        {
+            try
+            {
+                Console.WriteLine("\n=== Тест завершения процесса ===");
+                Console.Write("Введите имя процесса для завершения (например, notepad): ");
+                string processName = Console.ReadLine( );
+
+                if (!string.IsNullOrEmpty(processName))
+                {
+                    Console.WriteLine($"Попытка завершить процесс: {processName}");
+                    KillProcessByName(processName, true);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка теста: {ex.Message}");
             }
         }
 
@@ -260,6 +480,7 @@ namespace ClientApp
                         var command = reader.ReadLine( );
                         if (!string.IsNullOrEmpty(command))
                         {
+                            Console.WriteLine($"\n[СЕРВЕР] Получена команда: {command}");
                             ProcessCommand(command);
                         }
                     }
@@ -273,11 +494,9 @@ namespace ClientApp
 
         static void ProcessCommand (string command)
         {
-            Console.WriteLine($"Получена команда от сервера: {command}");
-
             if (command == "GET_METRICS")
             {
-                SendMetrics(null); // Немедленно отправляем метрики
+                SendMetrics(null);
             }
             else if (command.StartsWith("KILL_PROCESS:"))
             {
@@ -327,7 +546,7 @@ namespace ClientApp
             }
             else if (command == "HELLO")
             {
-                Console.WriteLine("Сервер приветствует клиента");
+                Console.WriteLine("[СЕРВЕР] Подключение установлено");
             }
         }
 
@@ -336,53 +555,155 @@ namespace ClientApp
             try
             {
                 var process = Process.GetProcessById(processId);
-                process.Kill( );
-                Console.WriteLine($"Процесс {process.ProcessName} (ID: {processId}) завершен");
+                string processName = process.ProcessName;
+
+                Console.WriteLine($"Завершение процесса: {processName} (ID: {processId})");
+
+                if (process.CloseMainWindow( ))
+                {
+                    if (!process.WaitForExit(3000))
+                    {
+                        Console.WriteLine("Процесс не ответил на запрос закрытия. Принудительное завершение...");
+                        process.Kill( );
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Не удалось закрыть главное окно. Принудительное завершение...");
+                    process.Kill( );
+                }
+
+                process.WaitForExit(1000);
+
+                var processes = Process.GetProcessesByName(processName);
+                if (processes.Length == 0)
+                {
+                    Console.WriteLine($"Процесс {processName} (ID: {processId}) успешно завершен");
+                    SendMessage($"CMD_RESULT:Процесс {processName} (ID: {processId}) успешно завершен");
+                }
+                else
+                {
+                    Console.WriteLine($"Процесс {processName} все еще запущен");
+                    SendMessage($"CMD_RESULT:Не удалось завершить процесс {processName} (ID: {processId})");
+                }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Ошибка завершения процесса {processId}: {ex.Message}");
+                SendMessage($"CMD_RESULT:Ошибка завершения процесса {processId}: {ex.Message}");
             }
         }
 
-        static void KillProcessByName (string processName)
+        static void KillProcessByName (string processName, bool isTest = false)
         {
             try
             {
+                Console.WriteLine($"Завершение процессов с именем: {processName}");
+
                 var processes = Process.GetProcessesByName(processName.Replace(".exe", ""));
+                int killedCount = 0;
+                int totalCount = processes.Length;
+
+                if (totalCount == 0)
+                {
+                    Console.WriteLine($"Процессы с именем '{processName}' не найдены");
+                    if (!isTest) SendMessage($"CMD_RESULT:Процессы с именем '{processName}' не найдены");
+                    return;
+                }
+
                 foreach (var process in processes)
                 {
-                    process.Kill( );
-                    Console.WriteLine($"Процесс {processName} (ID: {process.Id}) завершен");
+                    try
+                    {
+                        Console.WriteLine($"Завершение: {process.ProcessName} (ID: {process.Id})");
+
+                        if (process.CloseMainWindow( ))
+                        {
+                            if (!process.WaitForExit(2000))
+                            {
+                                process.Kill( );
+                            }
+                        }
+                        else
+                        {
+                            process.Kill( );
+                        }
+
+                        process.WaitForExit(1000);
+                        killedCount++;
+                        Console.WriteLine($"Процесс завершен");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"Ошибка: {ex.Message}");
+                    }
+                }
+
+                var remaining = Process.GetProcessesByName(processName.Replace(".exe", ""));
+                if (remaining.Length == 0)
+                {
+                    Console.WriteLine($"Все процессы ({killedCount}/{totalCount}) успешно завершены");
+                    if (!isTest) SendMessage($"CMD_RESULT:Процессы {processName}: завершено {killedCount}/{totalCount}");
+                }
+                else
+                {
+                    Console.WriteLine($"Завершено {killedCount}/{totalCount}. Осталось процессов: {remaining.Length}");
+                    if (!isTest) SendMessage($"CMD_RESULT:Процессы {processName}: завершено {killedCount}/{totalCount}, осталось {remaining.Length}");
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Ошибка завершения процесса {processName}: {ex.Message}");
+                if (!isTest) SendMessage($"CMD_RESULT:Ошибка завершения процесса {processName}: {ex.Message}");
             }
         }
 
         static void RebootComputer ()
         {
-            Console.WriteLine("Инициирована перезагрузка компьютера...");
-            Process.Start("shutdown", "/r /t 30 /c \"Перезагрузка инициирована системой удаленного мониторинга. Компьютер перезагрузится через 30 секунд.\"");
+            try
+            {
+                Console.WriteLine("\nВНИМАНИЕ: Перезагрузка компьютера!");
+                Console.WriteLine("Компьютер будет перезагружен через 60 секунд.");
+                Console.WriteLine("Для отмены введите: shutdown /a");
+
+                Process.Start("shutdown", "/r /t 60 /c \"Перезагрузка инициирована системой удаленного мониторинга СУМПК\"");
+                SendMessage("CMD_RESULT:Команда перезагрузки выполнена. Перезагрузка через 60 секунд.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка перезагрузки: {ex.Message}");
+                SendMessage($"CMD_RESULT:Ошибка перезагрузки: {ex.Message}");
+            }
         }
 
         static void ShutdownComputer ()
         {
-            Console.WriteLine("Инициировано выключение компьютера...");
-            Process.Start("shutdown", "/s /t 30 /c \"Выключение инициировано системой удаленного мониторинга. Компьютер выключится через 30 секунд.\"");
+            try
+            {
+                Console.WriteLine("\nВНИМАНИЕ: Выключение компьютера!");
+                Console.WriteLine("Компьютер будет выключен через 60 секунд.");
+                Console.WriteLine("Для отмены введите: shutdown /a");
+
+                Process.Start("shutdown", "/s /t 60 /c \"Выключение инициировано системой удаленного мониторинга СУМПК\"");
+                SendMessage("CMD_RESULT:Команда выключения выполнена. Выключение через 60 секунд.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка выключения: {ex.Message}");
+                SendMessage($"CMD_RESULT:Ошибка выключения: {ex.Message}");
+            }
         }
 
         static void ClearTempFolders ()
         {
             try
             {
+                Console.WriteLine("Очистка временных файлов...");
                 var tempPaths = new [ ]
                 {
                     Path.GetTempPath(),
-                    @"C:\Windows\Temp",
-                    Environment.GetEnvironmentVariable("TEMP")
+                    Environment.GetEnvironmentVariable("TEMP"),
+                    @"C:\Windows\Temp"
                 };
 
                 int deletedFiles = 0;
@@ -390,21 +711,29 @@ namespace ClientApp
 
                 foreach (var tempPath in tempPaths.Distinct( ).Where(Directory.Exists))
                 {
-                    var files = Directory.GetFiles(tempPath, "*.*", SearchOption.TopDirectoryOnly);
-                    foreach (var file in files)
+                    try
                     {
-                        try
+                        var files = Directory.GetFiles(tempPath, "*.*", SearchOption.TopDirectoryOnly);
+                        foreach (var file in files)
                         {
-                            var fileInfo = new FileInfo(file);
-                            freedSpace += fileInfo.Length;
-                            File.Delete(file);
-                            deletedFiles++;
+                            try
+                            {
+                                var fileInfo = new FileInfo(file);
+                                if (IsFileLocked(fileInfo)) continue;
+
+                                freedSpace += fileInfo.Length;
+                                File.Delete(file);
+                                deletedFiles++;
+                            }
+                            catch { }
                         }
-                        catch { }
                     }
+                    catch { }
                 }
 
-                Console.WriteLine($"Очистка Temp завершена. Удалено файлов: {deletedFiles}, освобождено: {freedSpace / 1024 / 1024} МБ");
+                Console.WriteLine($"Очистка Temp завершена");
+                Console.WriteLine($"Удалено файлов: {deletedFiles}");
+                Console.WriteLine($"Освобождено: {freedSpace / 1024 / 1024} МБ");
                 SendMessage($"CMD_RESULT:Очистка Temp завершена. Удалено файлов: {deletedFiles}, освобождено: {freedSpace / 1024 / 1024} МБ");
             }
             catch (Exception ex)
@@ -412,6 +741,23 @@ namespace ClientApp
                 Console.WriteLine($"Ошибка очистки Temp: {ex.Message}");
                 SendMessage($"CMD_RESULT:Ошибка очистки Temp: {ex.Message}");
             }
+        }
+
+        static bool IsFileLocked (FileInfo file)
+        {
+            try
+            {
+                using (FileStream stream = file.Open(FileMode.Open, FileAccess.Read, FileShare.None))
+                {
+                    stream.Close( );
+                }
+            }
+            catch (IOException)
+            {
+                return true;
+            }
+
+            return false;
         }
 
         static void GetServicesList ()
@@ -423,6 +769,7 @@ namespace ClientApp
                 result.AppendLine("Список служб:");
                 result.AppendLine("======================================");
 
+                int count = 0;
                 foreach (ManagementObject service in searcher.Get( ))
                 {
                     var name = service [ "Name" ]?.ToString( ) ?? "N/A";
@@ -430,6 +777,13 @@ namespace ClientApp
                     var state = service [ "State" ]?.ToString( ) ?? "N/A";
 
                     result.AppendLine($"{displayName} ({name}) - {state}");
+                    count++;
+
+                    if (count >= 50)
+                    {
+                        result.AppendLine($"... и еще {searcher.Get( ).Count - 50} служб");
+                        break;
+                    }
                 }
 
                 SendMessage($"CMD_RESULT:{result.ToString( )}");
@@ -451,8 +805,8 @@ namespace ClientApp
 
                 foreach (var drive in drives.Where(d => d.IsReady))
                 {
-                    var freeSpaceGB = drive.TotalFreeSpace / 1024 / 1024 / 1024;
-                    var totalSizeGB = drive.TotalSize / 1024 / 1024 / 1024;
+                    var freeSpaceGB = drive.TotalFreeSpace / 1024.0 / 1024.0 / 1024.0;
+                    var totalSizeGB = drive.TotalSize / 1024.0 / 1024.0 / 1024.0;
                     var usedSpaceGB = totalSizeGB - freeSpaceGB;
                     var percentUsed = totalSizeGB > 0 ? (usedSpaceGB * 100 / totalSizeGB) : 0;
 
@@ -476,8 +830,8 @@ namespace ClientApp
         {
             try
             {
+                Console.WriteLine($"Запуск процесса: {processName}");
                 Process.Start(processName);
-                Console.WriteLine($"Запущен процесс: {processName}");
                 SendMessage($"CMD_RESULT:Процесс {processName} успешно запущен");
             }
             catch (Exception ex)
@@ -519,21 +873,27 @@ namespace ClientApp
         {
             try
             {
-                // Завершаем explorer.exe
+                Console.WriteLine("Перезапуск проводника Windows...");
+
                 foreach (var process in Process.GetProcessesByName("explorer"))
                 {
-                    process.Kill( );
+                    try
+                    {
+                        process.Kill( );
+                    }
+                    catch { }
                 }
 
                 Thread.Sleep(2000);
 
-                // Запускаем explorer.exe снова
                 Process.Start("explorer.exe");
 
+                Console.WriteLine("✓ Проводник перезапущен");
                 SendMessage("CMD_RESULT:Проводник Windows успешно перезапущен");
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"Ошибка перезапуска проводника: {ex.Message}");
                 SendMessage($"CMD_RESULT:Ошибка перезапуска проводника: {ex.Message}");
             }
         }
@@ -562,5 +922,20 @@ namespace ClientApp
         public double CPU { get; set; }
         public double MemoryMB { get; set; }
         public string Path { get; set; }
+        public string User { get; set; }
+        public int SessionId { get; set; }
+    }
+
+    public class ProcessInfoExtended
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public double CPU { get; set; }
+        public double MemoryMB { get; set; }
+        public string Path { get; set; }
+        public string User { get; set; }
+        public int SessionId { get; set; }
+        public DateTime StartTime { get; set; }
+        public TimeSpan TotalProcessorTime { get; set; }
     }
 }
