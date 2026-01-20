@@ -78,20 +78,35 @@
 # 🚀 Установка и запуск
 
 1. Клонирование репозитория:
-bash
+   <span style="
+    background-color: #e7f3ff;
+    padding: 10px;
+    border-radius: 5px;
+    display: inline-block;
+">
 git clone https://github.com/ваш-логин/sumpk-remote-monitoring.git
 cd sumpk-remote-monitoring
+</span>
 2. Настройка серверного приложения:
-bash
-# Откройте решение в Visual Studio
+<span style="
+    background-color: #e7f3ff;
+    padding: 10px;
+    border-radius: 5px;
+    display: inline-block;
+">
 RemoteMonitorSystem.sln
-
-# Или используйте .NET CLI для сборки
+</span>
 dotnet build Server/RemoteMonitorServer.csproj --configuration Release
+
 3. Настройка клиентского приложения:
-bash
-# Сборка клиента
+<span style="
+    background-color: #e7f3ff;
+    padding: 10px;
+    border-radius: 5px;
+    display: inline-block;
+">
 dotnet build Client/RemoteMonitorClient.csproj --configuration Release
+</span>
 4. Запуск системы:
 Запустите сервер (RemoteMonitorServer.exe)
 
