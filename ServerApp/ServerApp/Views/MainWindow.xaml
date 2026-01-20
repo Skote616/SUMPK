@@ -1,0 +1,249 @@
+﻿<Window x:Class="ServerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:local="clr-namespace:ServerApp"
+        xmlns:viewmodel="clr-namespace:ServerApp.ViewModels"
+        Title="СУМПК - Сервер удаленного мониторинга" 
+        Height="650" 
+        Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <viewmodel:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="300"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления сервером -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Background="#FFE3F2FD">
+            <Button Content="Запустить сервер" 
+                    Command="{Binding StartServerCommand}" 
+                    Width="120" 
+                    Height="30" 
+                    Margin="5"
+                    Background="#2196F3"
+                    Foreground="White"/>
+
+            <Button Content="Остановить сервер" 
+                    Command="{Binding StopServerCommand}" 
+                    Width="120" 
+                    Height="30" 
+                    Margin="5"
+                    Background="#F44336"
+                    Foreground="White"/>
+
+            <Button Content="Обновить все" 
+                    Command="{Binding RefreshAllCommand}" 
+                    Width="100" 
+                    Height="30" 
+                    Margin="5"
+                    Background="#4CAF50"
+                    Foreground="White"/>
+
+            <TextBlock Text="{Binding ConnectionStatus}" 
+                       VerticalAlignment="Center" 
+                       Margin="20,0,0,0"
+                       FontWeight="Bold"
+                       FontSize="14"/>
+
+            <TextBlock Text="{Binding Computers.Count, StringFormat='Клиентов: {0}'}" 
+                       VerticalAlignment="Center" 
+                       Margin="20,0,0,0"
+                       FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Список компьютеров -->
+        <GroupBox Grid.Row="1" Header="Подключенные рабочие станции" Margin="10,5,10,5">
+            <ListView ItemsSource="{Binding Computers}" 
+                      SelectedItem="{Binding SelectedComputer}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Имя" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                        <GridViewColumn Header="IP адрес" DisplayMemberBinding="{Binding IP}" Width="120"/>
+                        <GridViewColumn Header="Статус" Width="100">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Status}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="Green"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Отключен">
+                                                        <Setter Property="Foreground" Value="Red"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Ожидание">
+                                                        <Setter Property="Foreground" Value="Orange"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="ЦП (%)" Width="80">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ProgressBar Value="{Binding CPU}" 
+                                                 Maximum="100" 
+                                                 Height="20" 
+                                                 Width="60">
+                                        <ProgressBar.Style>
+                                            <Style TargetType="ProgressBar">
+                                                <Setter Property="Foreground" Value="Green"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding CPU}" Value="50">
+                                                        <Setter Property="Foreground" Value="Orange"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding CPU}" Value="80">
+                                                        <Setter Property="Foreground" Value="Red"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ProgressBar.Style>
+                                    </ProgressBar>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="ОЗУ (%)" Width="80">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ProgressBar Value="{Binding RAM}" 
+                                                 Maximum="100" 
+                                                 Height="20" 
+                                                 Width="60">
+                                        <ProgressBar.Style>
+                                            <Style TargetType="ProgressBar">
+                                                <Setter Property="Foreground" Value="Blue"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding RAM}" Value="70">
+                                                        <Setter Property="Foreground" Value="Orange"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding RAM}" Value="85">
+                                                        <Setter Property="Foreground" Value="Red"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ProgressBar.Style>
+                                    </ProgressBar>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Процессы" DisplayMemberBinding="{Binding ProcessCount}" Width="80"/>
+                        <GridViewColumn Header="Время работы" DisplayMemberBinding="{Binding Uptime}" Width="100"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </GroupBox>
+
+        <!-- Список процессов выбранного компьютера -->
+        <GroupBox Grid.Row="2" Header="Процессы на выбранной станции" Margin="10,5,10,5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <DataGrid Grid.Row="0" 
+                          ItemsSource="{Binding SelectedComputer.Processes}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          SelectionMode="Single"
+                          IsReadOnly="True"
+                          x:Name="ProcessesGrid">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70"/>
+                        <DataGridTextColumn Header="Имя процесса" Binding="{Binding Name}" Width="200"/>
+                        <DataGridTextColumn Header="ЦП (%)" Binding="{Binding CPU, StringFormat='{}{0:N1}'}" Width="80">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Right"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Память (МБ)" Binding="{Binding MemoryMB, StringFormat='{}{0:N1}'}" Width="100">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Right"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Путь" Binding="{Binding Path}" Width="300"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5,0,0">
+                    <TextBlock Text="{Binding ElementName=ProcessesGrid, Path=SelectedItems.Count, StringFormat='Выбрано: {0}'}" 
+                               VerticalAlignment="Center" 
+                               Margin="5,0,10,0"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Панель управления выбранным компьютером -->
+        <GroupBox Grid.Row="3" Header="Управление выбранной станцией" Margin="10,5,10,10">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Обновить метрики" 
+                        Command="{Binding RefreshCommand}" 
+                        Width="130" 
+                        Height="35" 
+                        Margin="5"
+                        ToolTip="Запросить актуальные метрики с рабочей станции"/>
+
+                <Button Content="Завершить процесс" 
+                        Command="{Binding KillProcessCommand}" 
+                        CommandParameter="{Binding ElementName=ProcessesGrid, Path=SelectedItem}"
+                        Width="140" 
+                        Height="35" 
+                        Margin="5"
+                        ToolTip="Завершить выбранный процесс на удаленном ПК"/>
+
+                <Button Content="Перезагрузить" 
+                        Command="{Binding RebootCommand}" 
+                        Width="120" 
+                        Height="35" 
+                        Margin="5"
+                        ToolTip="Перезагрузить удаленный компьютер"/>
+
+                <Button Content="Очистить Temp" 
+                        Command="{Binding ClearTempCommand}" 
+                        Width="120" 
+                        Height="35" 
+                        Margin="5"
+                        ToolTip="Очистить временные файлы на удаленном ПК"/>
+
+                <!--<ComboBox ItemsSource="{Binding AvailableCommands}"
+                          SelectedItem="{Binding SelectedCommand}"
+                          Width="150" 
+                          Height="35" 
+                          Margin="5">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>-->
+
+                <Button Content="Выполнить" 
+                        Command="{Binding ExecuteCommand}" 
+                        Width="100" 
+                        Height="35" 
+                        Margin="5"/>
+
+                <TextBlock Text="{Binding SelectedComputer.Name, StringFormat='Выбрано: {0}'}" 
+                           VerticalAlignment="Center" 
+                           Margin="20,0,0,0"
+                           FontWeight="Bold"/>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</Window>
