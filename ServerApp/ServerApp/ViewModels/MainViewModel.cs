@@ -233,6 +233,8 @@ namespace ServerApp.ViewModels
 
         private async Task ProcessClientMessage (string message, ComputerInfo computer)
         {
+            message = message.TrimStart('\uFEFF', '\u200B', '\uFFFE');
+
             if (message.StartsWith("METRICS:"))
             {
                 await Application.Current.Dispatcher.InvokeAsync(() =>
@@ -249,7 +251,7 @@ namespace ServerApp.ViewModels
 
                         // Обновляем список процессов
                         computer.Processes.Clear( );
-                        foreach (var process in metrics.Processes.OrderByDescending(p => p.MemoryMB).Take(50))
+                        foreach (var process in metrics.Processes.OrderByDescending(p => p.MemoryMB))
                         {
                             computer.Processes.Add(process);
                         }
@@ -441,7 +443,7 @@ namespace ServerApp.ViewModels
             {
                 var result = MessageBox.Show($"Очистить временные файлы на {SelectedComputer.Name}?",
                     "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
-
+                    
                 if (result == MessageBoxResult.Yes)
                 {
                     try

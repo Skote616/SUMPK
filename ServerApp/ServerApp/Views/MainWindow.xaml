@@ -170,23 +170,22 @@
                           IsReadOnly="True"
                           x:Name="ProcessesGrid">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70"/>
-                        <DataGridTextColumn Header="Имя процесса" Binding="{Binding Name}" Width="200"/>
-                        <DataGridTextColumn Header="ЦП (%)" Binding="{Binding CPU, StringFormat='{}{0:N1}'}" Width="80">
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="*"/>
+                        <DataGridTextColumn Header="Имя процесса" Binding="{Binding Name}"  Width="*"/>
+                        <DataGridTextColumn Header="ЦП (%)" Binding="{Binding CPU, StringFormat='{}{0:N1}'}"  Width="*">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="HorizontalAlignment" Value="Right"/>
                                 </Style>
                             </DataGridTextColumn.ElementStyle>
                         </DataGridTextColumn>
-                        <DataGridTextColumn Header="Память (МБ)" Binding="{Binding MemoryMB, StringFormat='{}{0:N1}'}" Width="100">
+                        <DataGridTextColumn Header="Память (МБ)" Binding="{Binding MemoryMB, StringFormat='{}{0:N1}'}"  Width="*">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="HorizontalAlignment" Value="Right"/>
                                 </Style>
                             </DataGridTextColumn.ElementStyle>
                         </DataGridTextColumn>
-                        <DataGridTextColumn Header="Путь" Binding="{Binding Path}" Width="300"/>
                     </DataGrid.Columns>
                 </DataGrid>
 
@@ -229,18 +228,6 @@
                         Height="35" 
                         Margin="5"
                         ToolTip="Очистить временные файлы на удаленном ПК"/>
-
-                <!--<ComboBox ItemsSource="{Binding AvailableCommands}"
-                          SelectedItem="{Binding SelectedCommand}"
-                          Width="150" 
-                          Height="35" 
-                          Margin="5">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Name}"/>
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>-->
 
                 <Button Content="Выполнить" 
                         Command="{Binding ExecuteCommand}" 

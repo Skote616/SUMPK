@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -283,17 +284,20 @@ namespace ClientApp
 
         static List<ProcessInfo> GetAllProcesses ()
         {
-            var allProcesses = new List<ProcessInfo>( );
-
             try
             {
                 var processes = Process.GetProcesses( );
+                var results = new ConcurrentBag<ProcessInfo>( );
+                var options = new ParallelOptions
+                {
+                    MaxDegreeOfParallelism = Environment.ProcessorCount
+                };
 
-                foreach (var process in processes)
+                Parallel.ForEach(processes, options, process =>
                 {
                     try
                     {
-                        if (process.Id == 0) continue;
+                        if (process.Id == 0) return;
 
                         var processInfo = new ProcessInfo
                         {
@@ -301,31 +305,24 @@ namespace ClientApp
                             Name = process.ProcessName,
                             MemoryMB = Math.Round(process.WorkingSet64 / 1024.0 / 1024.0, 2),
                             CPU = GetProcessCpuUsage(process),
-                            Path = GetProcessPath(process),
-                            User = GetProcessUser(process),
-                            SessionId = process.SessionId
                         };
 
-                        allProcesses.Add(processInfo);
+                        results.Add(processInfo);
                     }
-                    catch (Exception ex)
+                    catch
                     {
-                        if (!ex.Message.Contains("Access is denied"))
-                        {
-                            Console.WriteLine($"Ошибка обработки процесса {process.ProcessName}: {ex.Message}");
-                        }
+                        // Игнорируем процессы без доступа
                     }
-                }
+                });
 
-                return allProcesses
+                return results
                     .OrderByDescending(p => p.MemoryMB)
-                    .Take(100)
                     .ToList( );
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Ошибка получения процессов: {ex.Message}");
-                return allProcesses;
+                return new List<ProcessInfo>( );
             }
         }
 
@@ -357,32 +354,22 @@ namespace ClientApp
         {
             try
             {
-                return process.MainModule?.FileName ?? "Нет доступа";
+                string query = $"SELECT ExecutablePath FROM Win32_Process WHERE ProcessId = {process.Id}";
+                using (var searcher = new ManagementObjectSearcher(query))
+                using (var results = searcher.Get( ))
+                {
+                    foreach (ManagementObject obj in results)
+                    {
+                        var path = obj [ "ExecutablePath" ]?.ToString( );
+                        return !string.IsNullOrEmpty(path) ? path : null;
+                    }
+                }
+                return null;  // вместо "Процесс не найден"
             }
             catch
             {
-                return "Нет доступа";
+                return null;  // вместо "Нет доступа"
             }
-        }
-
-        static string GetProcessUser (Process process)
-        {
-            try
-            {
-                var query = $"SELECT * FROM Win32_Process WHERE ProcessId = {process.Id}";
-                using (var searcher = new ManagementObjectSearcher(query))
-                {
-                    foreach (ManagementObject mo in searcher.Get( ))
-                    {
-                        var ownerInfo = new object [ 2 ];
-                        mo.InvokeMethod("GetOwner", ownerInfo);
-                        return $"{ownerInfo [ 1 ]}\\{ownerInfo [ 0 ]}";
-                    }
-                }
-            }
-            catch { }
-
-            return "SYSTEM";
         }
 
         static double GetMemoryUsage ()
@@ -921,9 +908,6 @@ namespace ClientApp
         public string Name { get; set; }
         public double CPU { get; set; }
         public double MemoryMB { get; set; }
-        public string Path { get; set; }
-        public string User { get; set; }
-        public int SessionId { get; set; }
     }
 
     public class ProcessInfoExtended
