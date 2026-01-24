@@ -546,33 +546,67 @@ namespace ClientApp
 
                 Console.WriteLine($"Завершение процесса: {processName} (ID: {processId})");
 
-                if (process.CloseMainWindow( ))
+                bool gracefully = false;
+
+                // Пытаемся завершить красиво (только для процессов с GUI)
+                if (!process.HasExited)
                 {
-                    if (!process.WaitForExit(3000))
+                    try
                     {
-                        Console.WriteLine("Процесс не ответил на запрос закрытия. Принудительное завершение...");
-                        process.Kill( );
+                        // Проверяем, есть ли у процесса главное окно
+                        if (process.MainWindowHandle != IntPtr.Zero)
+                        {
+                            gracefully = process.CloseMainWindow( );
+
+                            if (gracefully)
+                            {
+                                Console.WriteLine("Отправлен запрос на закрытие окна...");
+                                if (process.WaitForExit(5000)) // Даем больше времени
+                                {
+                                    Console.WriteLine($"Процесс {processName} (ID: {processId}) завершился корректно");
+                                    SendMessage($"CMD_RESULT:Процесс {processName} (ID: {processId}) завершен корректно");
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        // Если не удалось закрыть через окно, используем Kill
+                    }
+
+                    // Принудительное завершение
+                    Console.WriteLine("Принудительное завершение процесса...");
+                    process.Kill( );
+
+                    // Ждем завершения
+                    if (process.WaitForExit(10000)) // 10 секунд для Kill
+                    {
+                        Console.WriteLine($"Процесс {processName} (ID: {processId}) принудительно завершен");
+                        SendMessage($"CMD_RESULT:Процесс {processName} (ID: {processId}) принудительно завершен");
+                        return;
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Не удалось завершить процесс {processName} (ID: {processId}) за отведенное время");
+                        SendMessage($"CMD_RESULT:Не удалось завершить процесс {processName} (ID: {processId})");
                     }
                 }
                 else
                 {
-                    Console.WriteLine("Не удалось закрыть главное окно. Принудительное завершение...");
-                    process.Kill( );
+                    Console.WriteLine($"Процесс {processName} (ID: {processId}) уже завершен");
+                    SendMessage($"CMD_RESULT:Процесс {processName} (ID: {processId}) уже завершен");
                 }
-
-                process.WaitForExit(1000);
-
-                var processes = Process.GetProcessesByName(processName);
-                if (processes.Length == 0)
-                {
-                    Console.WriteLine($"Процесс {processName} (ID: {processId}) успешно завершен");
-                    SendMessage($"CMD_RESULT:Процесс {processName} (ID: {processId}) успешно завершен");
-                }
-                else
-                {
-                    Console.WriteLine($"Процесс {processName} все еще запущен");
-                    SendMessage($"CMD_RESULT:Не удалось завершить процесс {processName} (ID: {processId})");
-                }
+            }
+            catch (ArgumentException ex) when (ex.Message.Contains("is not running"))
+            {
+                Console.WriteLine($"Процесс с ID {processId} не найден (уже завершен)");
+                SendMessage($"CMD_RESULT:Процесс с ID {processId} не найден");
+            }
+            catch (InvalidOperationException ex) when (ex.Message.Contains("has exited"))
+            {
+                Console.WriteLine($"Процесс с ID {processId} уже завершен");
+                SendMessage($"CMD_RESULT:Процесс с ID {processId} уже завершен");
             }
             catch (Exception ex)
             {
@@ -879,8 +913,8 @@ namespace ClientApp
                 SendMessage("CMD_RESULT:Проводник Windows успешно перезапущен");
             }
             catch (Exception ex)
-            {
-                Console.WriteLine($"Ошибка перезапуска проводника: {ex.Message}");
+            {onso
+                Cle.WriteLine($"Ошибка перезапуска проводника: {ex.Message}");
                 SendMessage($"CMD_RESULT:Ошибка перезапуска проводника: {ex.Message}");
             }
         }
