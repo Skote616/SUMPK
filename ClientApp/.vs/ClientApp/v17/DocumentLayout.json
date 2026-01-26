@@ -3,6 +3,18 @@
   "WorkspaceRootPath": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{BB5385A0-1AC1-4742-B296-D4FF62168A80}|ClientApp\\ClientApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\clientapp\\clientapp\\models\\systemmetrics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB5385A0-1AC1-4742-B296-D4FF62168A80}|ClientApp\\ClientApp.csproj|solutionrelative:clientapp\\models\\systemmetrics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB5385A0-1AC1-4742-B296-D4FF62168A80}|ClientApp\\ClientApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\clientapp\\clientapp\\models\\processinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB5385A0-1AC1-4742-B296-D4FF62168A80}|ClientApp\\ClientApp.csproj|solutionrelative:clientapp\\models\\processinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB5385A0-1AC1-4742-B296-D4FF62168A80}|ClientApp\\ClientApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\clientapp\\clientapp\\models\\aesencryption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB5385A0-1AC1-4742-B296-D4FF62168A80}|ClientApp\\ClientApp.csproj|solutionrelative:clientapp\\models\\aesencryption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BB5385A0-1AC1-4742-B296-D4FF62168A80}|ClientApp\\ClientApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\clientapp\\clientapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BB5385A0-1AC1-4742-B296-D4FF62168A80}|ClientApp\\ClientApp.csproj|solutionrelative:clientapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
@@ -27,12 +39,51 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "SystemMetrics.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\ClientApp\\Models\\SystemMetrics.cs",
+              "RelativeDocumentMoniker": "ClientApp\\Models\\SystemMetrics.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\ClientApp\\Models\\SystemMetrics.cs",
+              "RelativeToolTip": "ClientApp\\Models\\SystemMetrics.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T14:53:47.571Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProcessInfo.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\ClientApp\\Models\\ProcessInfo.cs",
+              "RelativeDocumentMoniker": "ClientApp\\Models\\ProcessInfo.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\ClientApp\\Models\\ProcessInfo.cs",
+              "RelativeToolTip": "ClientApp\\Models\\ProcessInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T14:53:22.549Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AesEncryption.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\ClientApp\\Models\\AesEncryption.cs",
+              "RelativeDocumentMoniker": "ClientApp\\Models\\AesEncryption.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\ClientApp\\Models\\AesEncryption.cs",
+              "RelativeToolTip": "ClientApp\\Models\\AesEncryption.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAowJ8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T14:51:08.376Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\ClientApp\\Program.cs",
               "RelativeDocumentMoniker": "ClientApp\\Program.cs",
               "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ClientApp\\ClientApp\\Program.cs",
               "RelativeToolTip": "ClientApp\\Program.cs",
-              "ViewState": "AgIAAPkBAAAAAAAAAAAgwAICAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAIEBAAAAAAAAAAAvwJYBAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-19T22:36:15.357Z",
               "EditorCaption": ""

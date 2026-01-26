@@ -3,8 +3,59 @@
   "WorkspaceRootPath": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{320E37F8-3381-44C6-A2C2-42697C865720}|Tests\\Tests.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\tests\\unittest1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{320E37F8-3381-44C6-A2C2-42697C865720}|Tests\\Tests.csproj|solutionrelative:tests\\unittest1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{320E37F8-3381-44C6-A2C2-42697C865720}|Tests\\Tests.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\tests\\tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{320E37F8-3381-44C6-A2C2-42697C865720}|Tests\\Tests.csproj|solutionrelative:tests\\tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\models\\systemmetrics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\models\\systemmetrics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\models\\processinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\models\\processinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\models\\computerinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\models\\computerinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\models\\aesencryption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\models\\aesencryption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -14,52 +65,12 @@
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\pc\\AppData\\Local\\Temp\\.vsdbgsrc\\b49ace08f4cd26a4f275d628999a0f91ccb8a1892704530d9e6f5bd1284082f1\\ResourcePart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\viewmodels\\remotecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\viewmodels\\remotecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\models\\processinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\models\\processinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\views\\processselectiondialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\views\\processselectiondialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\serverapp\\serverapp\\models\\computerinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A57277F-8EAE-422A-A80B-D6A59FEAB6A1}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\models\\computerinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -69,7 +80,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 236,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -81,172 +92,224 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "ProcessSelectionDialog.xaml",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\ProcessSelectionDialog.xaml",
-              "RelativeDocumentMoniker": "ServerApp\\Views\\ProcessSelectionDialog.xaml",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\ProcessSelectionDialog.xaml",
-              "RelativeToolTip": "ServerApp\\Views\\ProcessSelectionDialog.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-01-19T22:56:02.129Z"
+              "DocumentIndex": 1,
+              "Title": "Tests",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\Tests\\Tests.csproj",
+              "RelativeDocumentMoniker": "Tests\\Tests.csproj",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\Tests\\Tests.csproj",
+              "RelativeToolTip": "Tests\\Tests.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-26T18:18:01.621Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "ProcessInfo.cs",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\ProcessInfo.cs",
-              "RelativeDocumentMoniker": "ServerApp\\Models\\ProcessInfo.cs",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\ProcessInfo.cs",
-              "RelativeToolTip": "ServerApp\\Models\\ProcessInfo.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAAB0AAAAJAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAAEQHAAAAAAAAAAAWwGAHAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-01-26T18:17:59.439Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UnitTest1.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\Tests\\UnitTest1.cs",
+              "RelativeDocumentMoniker": "Tests\\UnitTest1.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\Tests\\UnitTest1.cs",
+              "RelativeToolTip": "Tests\\UnitTest1.cs",
+              "ViewState": "AgIAALAAAAAAAAAAAAAewMoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:39:56.767Z"
+              "WhenOpened": "2026-01-26T17:32:53.622Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "ServerApp\\Views\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\MainWindow.xaml",
-              "RelativeToolTip": "ServerApp\\Views\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-01-19T22:30:48.954Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 9,
               "Title": "MainViewModel.cs",
               "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\MainViewModel.cs",
               "RelativeDocumentMoniker": "ServerApp\\ViewModels\\MainViewModel.cs",
               "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\MainViewModel.cs",
               "RelativeToolTip": "ServerApp\\ViewModels\\MainViewModel.cs",
-              "ViewState": "AgIAANIBAAAAAAAAAAAAAP8AAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAOMBAAAAAAAAAAAgwP0BAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:34:57.378Z"
+              "WhenOpened": "2026-01-19T22:34:57.378Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "RelayCommand.cs",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\RelayCommand.cs",
-              "RelativeDocumentMoniker": "ServerApp\\ViewModels\\RelayCommand.cs",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\RelayCommand.cs",
-              "RelativeToolTip": "ServerApp\\ViewModels\\RelayCommand.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAIwAQAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:53:40.203Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 3,
               "Title": "ViewModelBase.cs",
               "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\ViewModelBase.cs",
               "RelativeDocumentMoniker": "ServerApp\\ViewModels\\ViewModelBase.cs",
               "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\ViewModelBase.cs",
               "RelativeToolTip": "ServerApp\\ViewModels\\ViewModelBase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:35:35.351Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "SystemMetrics.cs",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\SystemMetrics.cs",
-              "RelativeDocumentMoniker": "ServerApp\\Models\\SystemMetrics.cs",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\SystemMetrics.cs",
-              "RelativeToolTip": "ServerApp\\Models\\SystemMetrics.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:39:51.548Z",
+              "WhenOpened": "2026-01-19T22:35:35.351Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 7,
               "Title": "ComputerInfo.cs",
               "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\ComputerInfo.cs",
               "RelativeDocumentMoniker": "ServerApp\\Models\\ComputerInfo.cs",
               "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\ComputerInfo.cs",
               "RelativeToolTip": "ServerApp\\Models\\ComputerInfo.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8AAAAvAAAAAAAAAA==",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAmwHYAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:39:45.636Z"
+              "WhenOpened": "2026-01-19T22:39:45.636Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "RemoteCommand.cs",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\RemoteCommand.cs",
-              "RelativeDocumentMoniker": "ServerApp\\ViewModels\\RemoteCommand.cs",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\RemoteCommand.cs",
-              "RelativeToolTip": "ServerApp\\ViewModels\\RemoteCommand.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T00:31:48.452Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\MainWindow.xaml.cs",
-              "RelativeDocumentMoniker": "ServerApp\\Views\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\MainWindow.xaml.cs",
-              "RelativeToolTip": "ServerApp\\Views\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAvwB0AAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:30:47.305Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "LoginWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\LoginWindow.xaml",
-              "RelativeDocumentMoniker": "ServerApp\\Views\\LoginWindow.xaml",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\LoginWindow.xaml",
-              "RelativeToolTip": "ServerApp\\Views\\LoginWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-01-19T22:34:11.937Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 10,
               "Title": "App.xaml",
               "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\App.xaml",
               "RelativeDocumentMoniker": "ServerApp\\App.xaml",
               "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\App.xaml",
               "RelativeToolTip": "ServerApp\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-01-19T22:47:31.348Z"
+              "WhenOpened": "2026-01-19T22:47:31.348Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 8,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "ServerApp\\Views\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\MainWindow.xaml",
+              "RelativeToolTip": "ServerApp\\Views\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-19T22:30:48.954Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProcessInfo.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\ProcessInfo.cs",
+              "RelativeDocumentMoniker": "ServerApp\\Models\\ProcessInfo.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\ProcessInfo.cs",
+              "RelativeToolTip": "ServerApp\\Models\\ProcessInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T22:39:56.767Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SystemMetrics.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\SystemMetrics.cs",
+              "RelativeDocumentMoniker": "ServerApp\\Models\\SystemMetrics.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\SystemMetrics.cs",
+              "RelativeToolTip": "ServerApp\\Models\\SystemMetrics.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBJwA0AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T22:39:51.548Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RelayCommand.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\RelayCommand.cs",
+              "RelativeDocumentMoniker": "ServerApp\\ViewModels\\RelayCommand.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\ViewModels\\RelayCommand.cs",
+              "RelativeToolTip": "ServerApp\\ViewModels\\RelayCommand.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAswDgAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T16:43:22.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AesEncryption.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\AesEncryption.cs",
+              "RelativeDocumentMoniker": "ServerApp\\Models\\AesEncryption.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Models\\AesEncryption.cs",
+              "RelativeToolTip": "ServerApp\\Models\\AesEncryption.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAK4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T15:44:44.984Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "App.xaml.cs",
               "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\App.xaml.cs",
               "RelativeDocumentMoniker": "ServerApp\\App.xaml.cs",
               "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\App.xaml.cs",
               "RelativeToolTip": "ServerApp\\App.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:48:02.467Z"
+              "WhenOpened": "2026-01-19T22:48:02.467Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 13,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "ServerApp\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\AssemblyInfo.cs",
+              "RelativeToolTip": "ServerApp\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T15:43:02.285Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ProcessSelectionDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\ProcessSelectionDialog.xaml",
+              "RelativeDocumentMoniker": "ServerApp\\Views\\ProcessSelectionDialog.xaml",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\ProcessSelectionDialog.xaml",
+              "RelativeToolTip": "ServerApp\\Views\\ProcessSelectionDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-19T22:56:02.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "LoginWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\LoginWindow.xaml",
+              "RelativeDocumentMoniker": "ServerApp\\Views\\LoginWindow.xaml",
+              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\LoginWindow.xaml",
+              "RelativeToolTip": "ServerApp\\Views\\LoginWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-19T22:34:11.937Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "ResourcePart.cs",
               "DocumentMoniker": "C:\\Users\\pc\\AppData\\Local\\Temp\\.vsdbgsrc\\b49ace08f4cd26a4f275d628999a0f91ccb8a1892704530d9e6f5bd1284082f1\\ResourcePart.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\b49ace08f4cd26a4f275d628999a0f91ccb8a1892704530d9e6f5bd1284082f1\\ResourcePart.cs",
               "ToolTip": "C:\\Users\\pc\\AppData\\Local\\Temp\\.vsdbgsrc\\b49ace08f4cd26a4f275d628999a0f91ccb8a1892704530d9e6f5bd1284082f1\\ResourcePart.cs",
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\b49ace08f4cd26a4f275d628999a0f91ccb8a1892704530d9e6f5bd1284082f1\\ResourcePart.cs",
-              "ViewState": "AgIAADMAAAAAAAAAAAAAACcAAAAEAAAAAQAAAA==",
+              "ViewState": "AgIAADAAAAAAAAAAAIBJwCcAAAAEAAAAAQAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T23:00:33.074Z"
+              "WhenOpened": "2026-01-19T23:00:33.074Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 14,
               "Title": "LoginWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\ServerApp\\ServerApp\\Views\\LoginWindow.xaml.cs",
               "RelativeDocumentMoniker": "ServerApp\\Views\\LoginWindow.xaml.cs",
@@ -254,7 +317,8 @@
               "RelativeToolTip": "ServerApp\\Views\\LoginWindow.xaml.cs",
               "ViewState": "AgIAABIAAAAAAAAAAAAvwC4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T22:49:38.684Z"
+              "WhenOpened": "2026-01-19T22:49:38.684Z",
+              "EditorCaption": ""
             }
           ]
         }

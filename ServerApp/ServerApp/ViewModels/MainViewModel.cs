@@ -1,7 +1,5 @@
 ﻿using ServerApp.Models;
-using ServerApp.Views;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -20,40 +18,31 @@ namespace ServerApp.ViewModels
 {
     public class MainViewModel :ViewModelBase
     {
+        // ========== ПОЛЯ И СВОЙСТВА ==========
         private TcpListener _server;
         private CancellationTokenSource _cts;
         private ComputerInfo _selectedComputer;
         private string _connectionStatus = "Сервер не запущен";
         private Timer _autoRefreshTimer;
-        private RemoteCommand _selectedCommand;
 
+        // Коллекция подключенных компьютеров
         public ObservableCollection<ComputerInfo> Computers { get; } = new ObservableCollection<ComputerInfo>( );
-        public ObservableCollection<RemoteCommand> AvailableCommands { get; } = new ObservableCollection<RemoteCommand>( );
 
+        // Свойство для выбранного компьютера
         public ComputerInfo SelectedComputer
         {
             get => _selectedComputer;
-            set
-            {
-                if (SetProperty(ref _selectedComputer, value))
-                {
-                    OnPropertyChanged(nameof(SelectedComputer));
-                }
-            }
+            set => SetProperty(ref _selectedComputer, value);
         }
 
+        // Статус подключения сервера
         public string ConnectionStatus
         {
             get => _connectionStatus;
             set => SetProperty(ref _connectionStatus, value);
         }
 
-        public RemoteCommand SelectedCommand
-        {
-            get => _selectedCommand;
-            set => SetProperty(ref _selectedCommand, value);
-        }
-
+        // ========== КОМАНДЫ UI ==========
         public ICommand StartServerCommand { get; }
         public ICommand StopServerCommand { get; }
         public ICommand RefreshAllCommand { get; }
@@ -61,11 +50,11 @@ namespace ServerApp.ViewModels
         public ICommand KillProcessCommand { get; }
         public ICommand RebootCommand { get; }
         public ICommand ClearTempCommand { get; }
-        public ICommand ExecuteCommand { get; }
 
+        // ========== КОНСТРУКТОР ==========
         public MainViewModel ()
         {
-            /*InitializeCommands( );*/
+            // Инициализация команд
             StartServerCommand = new RelayCommand(StartServer, CanStartServer);
             StopServerCommand = new RelayCommand(StopServer, CanStopServer);
             RefreshAllCommand = new RelayCommand(RefreshAllMetrics);
@@ -73,30 +62,25 @@ namespace ServerApp.ViewModels
             KillProcessCommand = new RelayCommand<ProcessInfo>(KillProcess, CanKillProcess);
             RebootCommand = new RelayCommand(RebootComputer, CanControlComputer);
             ClearTempCommand = new RelayCommand(ClearTemp, CanControlComputer);
-            ExecuteCommand = new RelayCommand(ExecuteCustomCommand, CanExecuteCustomCommand);
 
             InitializeAutoRefresh( );
         }
 
-        /*private void InitializeCommands ()
-        {
-            AvailableCommands.Add(new RemoteCommand { Name = "Получить список служб", Code = "GET_SERVICES" });
-            AvailableCommands.Add(new RemoteCommand { Name = "Получить список дисков", Code = "GET_DISKS" });
-            AvailableCommands.Add(new RemoteCommand { Name = "Открыть калькулятор", Code = "RUN_PROCESS:calc.exe" });
-            AvailableCommands.Add(new RemoteCommand { Name = "Открыть блокнот", Code = "RUN_PROCESS:notepad.exe" });
-            AvailableCommands.Add(new RemoteCommand { Name = "Показать IP конфигурацию", Code = "CMD:ipconfig /all" });
-            AvailableCommands.Add(new RemoteCommand { Name = "Список сетевых подключений", Code = "CMD:netstat -an" });
-            AvailableCommands.Add(new RemoteCommand { Name = "Выключить компьютер", Code = "SHUTDOWN" });
-            AvailableCommands.Add(new RemoteCommand { Name = "Перезапустить проводник", Code = "RESTART_EXPLORER" });
-        }*/
+        // ========== УПРАВЛЕНИЕ СЕРВЕРОМ ==========
 
+        /// <summary>
+        /// Инициализация таймера для автообновления метрик (каждые 15 секунд)
+        /// </summary>
         private void InitializeAutoRefresh ()
         {
-            _autoRefreshTimer = new Timer(60000);
+            _autoRefreshTimer = new Timer(15000);
             _autoRefreshTimer.Elapsed += async (s, e) => await AutoRefreshMetrics( );
             _autoRefreshTimer.AutoReset = true;
         }
 
+        /// <summary>
+        /// Автоматическое обновление метрик всех подключенных компьютеров
+        /// </summary>
         private async Task AutoRefreshMetrics ()
         {
             if (Computers.Count == 0) return;
@@ -110,12 +94,29 @@ namespace ServerApp.ViewModels
             });
         }
 
+        /// <summary>
+        /// Проверка возможности запуска сервера
+        /// </summary>
         private bool CanStartServer () => _server == null || !_server.Server.IsBound;
-        private bool CanStopServer () => _server != null && _server.Server.IsBound;
-        private bool CanControlComputer () => SelectedComputer != null && SelectedComputer.Status == "Подключен";
-        private bool CanKillProcess (ProcessInfo process) => process != null && SelectedComputer != null && SelectedComputer.Status == "Подключен";
-        private bool CanExecuteCustomCommand () => SelectedComputer != null && SelectedComputer.Status == "Подключен" && SelectedCommand != null;
 
+        /// <summary>
+        /// Проверка возможности остановки сервера
+        /// </summary>
+        private bool CanStopServer () => _server != null && _server.Server.IsBound;
+
+        /// <summary>
+        /// Проверка возможности управления выбранным компьютером
+        /// </summary>
+        private bool CanControlComputer () => SelectedComputer != null && SelectedComputer.Status == "Подключен";
+
+        /// <summary>
+        /// Проверка возможности завершения процесса на выбранном компьютере
+        /// </summary>
+        private bool CanKillProcess (ProcessInfo process) => process != null && SelectedComputer != null && SelectedComputer.Status == "Подключен";
+
+        /// <summary>
+        /// Запуск TCP сервера на порту 12345
+        /// </summary>
         private async void StartServer ()
         {
             try
@@ -126,6 +127,7 @@ namespace ServerApp.ViewModels
                 ConnectionStatus = "Сервер запущен на порту 12345";
                 _autoRefreshTimer.Start( );
 
+                // Асинхронный прием подключений клиентов
                 _ = Task.Run(async () =>
                 {
                     while (!_cts.Token.IsCancellationRequested)
@@ -154,6 +156,39 @@ namespace ServerApp.ViewModels
             }
         }
 
+        /// <summary>
+        /// Остановка TCP сервера и очистка ресурсов
+        /// </summary>
+        public void StopServer ()
+        {
+            try
+            {
+                _autoRefreshTimer.Stop( );
+                _cts?.Cancel( );
+                _server?.Stop( );
+
+                // Обновление статуса всех компьютеров
+                foreach (var computer in Computers)
+                {
+                    computer.Status = "Отключен";
+                }
+
+                ConnectionStatus = "Сервер остановлен";
+                MessageBox.Show("Сервер остановлен", "Информация",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при остановке сервера: {ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // ========== ОБРАБОТКА ПОДКЛЮЧЕНИЙ КЛИЕНТОВ ==========
+
+        /// <summary>
+        /// Обработка подключения клиента
+        /// </summary>
         private async Task HandleClient (TcpClient client)
         {
             string clientIp = "Неизвестен";
@@ -164,7 +199,6 @@ namespace ServerApp.ViewModels
             {
                 var remoteEndPoint = client.Client.RemoteEndPoint as IPEndPoint;
                 clientIp = remoteEndPoint?.Address.ToString( ) ?? "Неизвестен";
-
                 computer = new ComputerInfo
                 {
                     IP = clientIp,
@@ -184,26 +218,20 @@ namespace ServerApp.ViewModels
                 {
                     writer = new StreamWriter(stream, Encoding.UTF8) { AutoFlush = true };
                     computer.Writer = writer;
-
-                    // Отправляем приветственное сообщение и запрашиваем метрики
-                    await writer.WriteLineAsync("HELLO");
-                    await writer.WriteLineAsync("GET_METRICS");
-
+                    await SendEncryptedMessage(writer, "GET_METRICS");
                     while (client.Connected && !_cts.Token.IsCancellationRequested)
                     {
                         if (stream.DataAvailable)
                         {
-                            var message = await reader.ReadLineAsync( );
-                            if (!string.IsNullOrEmpty(message))
+                            var encryptedMessage = await reader.ReadLineAsync( );
+                            if (!string.IsNullOrEmpty(encryptedMessage))
                             {
-                                await ProcessClientMessage(message, computer);
+                                var message = DecryptMessage(encryptedMessage);
+                                if (!string.IsNullOrEmpty(message))
+                                {
+                                    await ProcessClientMessage(message, computer);
+                                }
                             }
-                        }
-
-                        // Обновляем время работы
-                        if (computer != null)
-                        {
-                            computer.Uptime = (DateTime.Now - computer.LastUpdate).ToString(@"hh\:mm\:ss");
                         }
 
                         await Task.Delay(1000);
@@ -216,6 +244,7 @@ namespace ServerApp.ViewModels
             }
             finally
             {
+                // Очистка ресурсов при отключении клиента
                 if (computer != null)
                 {
                     computer.Status = "Отключен";
@@ -231,10 +260,15 @@ namespace ServerApp.ViewModels
             }
         }
 
+        // ========== ОБРАБОТКА СООБЩЕНИЙ ОТ КЛИЕНТОВ ==========
+
+        /// <summary>
+        /// Обработка входящих сообщений от клиента
+        /// </summary>
         private async Task ProcessClientMessage (string message, ComputerInfo computer)
         {
+            // Удаление BOM символов
             message = message.TrimStart('\uFEFF', '\u200B', '\uFFFE');
-
             if (message.StartsWith("METRICS:"))
             {
                 await Application.Current.Dispatcher.InvokeAsync(() =>
@@ -243,13 +277,10 @@ namespace ServerApp.ViewModels
                     {
                         var metricsJson = message.Substring(8);
                         var metrics = JsonSerializer.Deserialize<SystemMetrics>(metricsJson);
-
                         computer.CPU = metrics.CPU;
                         computer.RAM = metrics.RAM;
                         computer.ProcessCount = metrics.ProcessCount;
                         computer.LastUpdate = DateTime.Now;
-
-                        // Обновляем список процессов
                         computer.Processes.Clear( );
                         foreach (var process in metrics.Processes.OrderByDescending(p => p.MemoryMB))
                         {
@@ -266,7 +297,6 @@ namespace ServerApp.ViewModels
             {
                 await Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    // Показываем всплывающее окно с запросом помощи
                     var result = MessageBox.Show(
                         $"Запрос на помощь от пользователя!\n\n" +
                         $"Компьютер: {computer.Name}\n" +
@@ -280,10 +310,7 @@ namespace ServerApp.ViewModels
 
                     if (result == MessageBoxResult.Yes)
                     {
-                        // Автоматически подключаемся к компьютеру
                         SelectedComputer = computer;
-
-                        // Показываем уведомление
                         ShowNotification("Запрос помощи",
                             $"Подключено к {computer.Name} для оказания помощи");
                     }
@@ -297,10 +324,8 @@ namespace ServerApp.ViewModels
                     {
                         var infoJson = message.Substring(12);
                         var info = JsonSerializer.Deserialize<dynamic>(infoJson);
-
-                        // Обновляем информацию о клиенте
                         computer.Name = $"{info.MachineName} ({Environment.UserName})";
-                        computer.AdditionalInfo = $"ОС: {info.OSVersion}, CPU: {info.ProcessorCount} ядер, RAM: {info.MemoryGB} ГБ";
+                        computer.AdditionalInfo = info.AdditionalInfo;
                     }
                     catch (Exception ex)
                     {
@@ -313,34 +338,24 @@ namespace ServerApp.ViewModels
                 var result = message.Substring(11);
                 await Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    // Показываем результат выполнения команды
                     ShowNotification("Результат команды",
                         $"Команда выполнена на {computer.Name}\n\n{result}");
                 });
             }
         }
 
-        // Метод для показа уведомлений
-        private void ShowNotification (string title, string message)
-        {
-            try
-            {
-                MessageBox.Show(message, title,
-                    MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Ошибка показа уведомления: {ex.Message}");
-            }
-        }
+        // ========== ОТПРАВКА КОМАНД КЛИЕНТАМ ==========
 
+        /// <summary>
+        /// Запрос метрик у конкретного клиента
+        /// </summary>
         private async Task RequestMetricsFromClient (ComputerInfo computer)
         {
             if (computer?.Writer != null)
             {
                 try
                 {
-                    await computer.Writer.WriteLineAsync("GET_METRICS");
+                    await SendEncryptedMessage(computer.Writer, "GET_METRICS");
                 }
                 catch (Exception ex)
                 {
@@ -349,30 +364,9 @@ namespace ServerApp.ViewModels
             }
         }
 
-        public void StopServer ()
-        {
-            try
-            {
-                _autoRefreshTimer.Stop( );
-                _cts?.Cancel( );
-                _server?.Stop( );
-
-                foreach (var computer in Computers)
-                {
-                    computer.Status = "Отключен";
-                }
-
-                ConnectionStatus = "Сервер остановлен";
-                MessageBox.Show("Сервер остановлен", "Информация",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка при остановке сервера: {ex.Message}", "Ошибка",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
+        /// <summary>
+        /// Обновление метрик всех подключенных компьютеров
+        /// </summary>
         private async void RefreshAllMetrics ()
         {
             foreach (var computer in Computers.Where(c => c.Status == "Подключен"))
@@ -381,6 +375,9 @@ namespace ServerApp.ViewModels
             }
         }
 
+        /// <summary>
+        /// Обновление метрик выбранного компьютера
+        /// </summary>
         private async void RefreshMetrics ()
         {
             if (SelectedComputer != null && SelectedComputer.Status == "Подключен")
@@ -389,6 +386,9 @@ namespace ServerApp.ViewModels
             }
         }
 
+        /// <summary>
+        /// Отправка команды завершения процесса на выбранный компьютер
+        /// </summary>
         private async void KillProcess (ProcessInfo process)
         {
             if (process != null && SelectedComputer?.Writer != null && SelectedComputer.Status == "Подключен")
@@ -400,9 +400,7 @@ namespace ServerApp.ViewModels
                 {
                     try
                     {
-                        await SelectedComputer.Writer.WriteLineAsync($"KILL_PROCESS:{process.Id}");
-                        MessageBox.Show($"Команда завершения процесса отправлена на {SelectedComputer.Name}",
-                            "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                        await SendEncryptedMessage(SelectedComputer.Writer, $"KILL_PROCESS:{process.Id}");
                     }
                     catch (Exception ex)
                     {
@@ -413,6 +411,9 @@ namespace ServerApp.ViewModels
             }
         }
 
+        /// <summary>
+        /// Отправка команды перезагрузки на выбранный компьютер
+        /// </summary>
         private async void RebootComputer ()
         {
             if (SelectedComputer?.Writer != null && SelectedComputer.Status == "Подключен")
@@ -424,9 +425,7 @@ namespace ServerApp.ViewModels
                 {
                     try
                     {
-                        await SelectedComputer.Writer.WriteLineAsync("REBOOT");
-                        MessageBox.Show($"Команда перезагрузки отправлена на {SelectedComputer.Name}",
-                            "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                        await SendEncryptedMessage(SelectedComputer.Writer, "REBOOT");
                     }
                     catch (Exception ex)
                     {
@@ -437,20 +436,21 @@ namespace ServerApp.ViewModels
             }
         }
 
+        /// <summary>
+        /// Отправка команды очистки временных файлов на выбранный компьютер
+        /// </summary>
         private async void ClearTemp ()
         {
             if (SelectedComputer?.Writer != null && SelectedComputer.Status == "Подключен")
             {
                 var result = MessageBox.Show($"Очистить временные файлы на {SelectedComputer.Name}?",
                     "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
-                    
+
                 if (result == MessageBoxResult.Yes)
                 {
                     try
                     {
-                        await SelectedComputer.Writer.WriteLineAsync("CLEAR_TEMP");
-                        MessageBox.Show($"Команда очистки Temp отправлена на {SelectedComputer.Name}",
-                            "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                        await SendEncryptedMessage(SelectedComputer.Writer, "CLEAR_TEMP");
                     }
                     catch (Exception ex)
                     {
@@ -461,21 +461,63 @@ namespace ServerApp.ViewModels
             }
         }
 
-        private async void ExecuteCustomCommand ()
+        // ========== ШИФРОВАНИЕ/ДЕШИФРОВАНИЕ ==========
+
+        /// <summary>
+        /// Дешифрование сообщения от клиента
+        /// </summary>
+        private string DecryptMessage (string encryptedMessage)
         {
-            if (SelectedComputer?.Writer != null && SelectedComputer.Status == "Подключен" && SelectedCommand != null)
+            // Удаление BOM символов
+            encryptedMessage = encryptedMessage.TrimStart('\uFEFF', '\u200B', '\uFFFE');
+            try
             {
-                try
+                return AesEncryption.DecryptFromBase64(encryptedMessage) ?? encryptedMessage;
+            }
+            catch
+            {
+                return encryptedMessage;
+            }
+        }
+
+        /// <summary>
+        /// Отправка зашифрованного сообщения клиенту
+        /// </summary>
+        private async Task SendEncryptedMessage (StreamWriter writer, string message)
+        {
+            try
+            {
+                var encrypted = AesEncryption.EncryptToBase64(message);
+                if (encrypted != null)
                 {
-                    await SelectedComputer.Writer.WriteLineAsync(SelectedCommand.Code);
-                    MessageBox.Show($"Команда '{SelectedCommand.Name}' отправлена на {SelectedComputer.Name}",
-                        "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                    await writer.WriteLineAsync(encrypted);
                 }
-                catch (Exception ex)
+                else
                 {
-                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка",
-                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    await writer.WriteLineAsync(message);
                 }
+            }
+            catch
+            {
+                await writer.WriteLineAsync(message);
+            }
+        }
+
+        // ========== ГРУППА: ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ ==========
+
+        /// <summary>
+        /// Показать уведомление пользователю
+        /// </summary>
+        private void ShowNotification (string title, string message)
+        {
+            try
+            {
+                MessageBox.Show(message, title,
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Ошибка показа уведомления: {ex.Message}");
             }
         }
     }

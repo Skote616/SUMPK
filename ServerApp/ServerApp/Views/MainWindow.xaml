@@ -66,9 +66,9 @@
                       ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                 <ListView.View>
                     <GridView>
-                        <GridViewColumn Header="Имя" DisplayMemberBinding="{Binding Name}" Width="150"/>
-                        <GridViewColumn Header="IP адрес" DisplayMemberBinding="{Binding IP}" Width="120"/>
-                        <GridViewColumn Header="Статус" Width="100">
+                        <GridViewColumn Header="Имя" DisplayMemberBinding="{Binding Name}" Width="auto"/>
+                        <GridViewColumn Header="IP адрес" DisplayMemberBinding="{Binding IP}" Width="auto"/>
+                        <GridViewColumn Header="Статус" Width="auto">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Status}">
@@ -89,7 +89,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="ЦП (%)" Width="80">
+                        <GridViewColumn Header="ЦП (%)" Width="auto">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <ProgressBar Value="{Binding CPU}" 
@@ -122,7 +122,7 @@
                                                  Width="60">
                                         <ProgressBar.Style>
                                             <Style TargetType="ProgressBar">
-                                                <Setter Property="Foreground" Value="Blue"/>
+                                                <Setter Property="Foreground" Value="Green"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding RAM}" Value="70">
                                                         <Setter Property="Foreground" Value="Orange"/>
@@ -137,17 +137,8 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Процессы" DisplayMemberBinding="{Binding ProcessCount}" Width="80"/>
-                        <GridViewColumn Header="Время работы" DisplayMemberBinding="{Binding Uptime}" Width="100"/>
-                        <GridViewColumn Header="Информация" Width="200">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding AdditionalInfo}" 
-                       ToolTip="{Binding AdditionalInfo}"
-                       TextWrapping="Wrap"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        <GridViewColumn Header="Процессы" DisplayMemberBinding="{Binding ProcessCount}" Width="auto"/>
+                        <GridViewColumn Header="Время работы" DisplayMemberBinding="{Binding Uptime}" Width="auto"/>
                     </GridView>
                 </ListView.View>
             </ListView>
@@ -228,12 +219,6 @@
                         Height="35" 
                         Margin="5"
                         ToolTip="Очистить временные файлы на удаленном ПК"/>
-
-                <Button Content="Выполнить" 
-                        Command="{Binding ExecuteCommand}" 
-                        Width="100" 
-                        Height="35" 
-                        Margin="5"/>
 
                 <TextBlock Text="{Binding SelectedComputer.Name, StringFormat='Выбрано: {0}'}" 
                            VerticalAlignment="Center" 
