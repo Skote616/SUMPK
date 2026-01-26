@@ -1,4 +1,5 @@
-﻿using System.Configuration;
+﻿using ServerApp.Views;
+using System.Configuration;
 using System.Data;
 using System.Windows;
 
@@ -11,9 +12,8 @@ namespace ServerApp
     {
         private void Application_Startup (object sender, StartupEventArgs e)
         {
-            // Пропускаем авторизацию для теста (позже добавим)
-            MainWindow mainWindow = new MainWindow( );
-            mainWindow.Show( );
+            var loginWindow = new LoginWindow( );
+            loginWindow.ShowDialog( );
         }
     }
 
