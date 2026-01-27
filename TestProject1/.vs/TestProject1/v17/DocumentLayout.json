@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\TestProject1\\",
+  "WorkspaceRootPath": "C:\\Users\\328-4\\Desktop\\\u043C\u043C\u043C\\TestProject1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{81D2BFCE-AD17-4CA6-9D13-ABF94BF61AD5}|TestProject1\\Tests.csproj|c:\\users\\pc\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\testproject1\\testproject1\\tests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{81D2BFCE-AD17-4CA6-9D13-ABF94BF61AD5}|TestProject1\\Tests.csproj|c:\\users\\328-4\\desktop\\\u043C\u043C\u043C\\testproject1\\testproject1\\tests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{81D2BFCE-AD17-4CA6-9D13-ABF94BF61AD5}|TestProject1\\Tests.csproj|solutionrelative:testproject1\\tests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -14,25 +14,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Tests.cs",
-              "DocumentMoniker": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\TestProject1\\TestProject1\\Tests.cs",
+              "DocumentMoniker": "C:\\Users\\328-4\\Desktop\\\u043C\u043C\u043C\\TestProject1\\TestProject1\\Tests.cs",
               "RelativeDocumentMoniker": "TestProject1\\Tests.cs",
-              "ToolTip": "C:\\Users\\pc\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (2)\\TestProject1\\TestProject1\\Tests.cs",
+              "ToolTip": "C:\\Users\\328-4\\Desktop\\\u043C\u043C\u043C\\TestProject1\\TestProject1\\Tests.cs",
               "RelativeToolTip": "TestProject1\\Tests.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAWAAAAAAAAAA==",
+              "ViewState": "AQIAADMAAAAAAAAAAAAowOcBAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-21T14:50:04.324Z",
               "EditorCaption": ""

@@ -11,7 +11,6 @@ namespace TestProject1
         [Fact]
         public void NetworkPacket_CorrectlySerializesSystemMetrics ()
         {
-            // Arrange
             var metrics = new SystemMetrics
             {
                 CpuUsage = 45.7,
@@ -21,11 +20,9 @@ namespace TestProject1
                 Timestamp = DateTime.UtcNow
             };
 
-            // Act
             var packet = NetworkPacketFactory.CreateMetricsPacket(metrics);
             var serialized = packet.SerializeToJson( );
 
-            // Assert
             Assert.NotNull(serialized);
             Assert.Contains("CpuUsage", serialized);
             Assert.Contains("45.7", serialized);
@@ -40,7 +37,6 @@ namespace TestProject1
         [InlineData(50.5, 75.3, 87)]
         public void NetworkPacket_HandlesDifferentMetricValues (double cpu, double memory, int processes)
         {
-            // Arrange
             var metrics = new SystemMetrics
             {
                 CpuUsage = cpu,
@@ -48,10 +44,8 @@ namespace TestProject1
                 ProcessesCount = processes
             };
 
-            // Act
             var packet = NetworkPacketFactory.CreateMetricsPacket(metrics);
 
-            // Assert
             Assert.Equal(cpu, packet.Metrics.CpuUsage);
             Assert.Equal(memory, packet.Metrics.MemoryUsage);
             Assert.Equal(processes, packet.Metrics.ProcessesCount);
@@ -60,18 +54,15 @@ namespace TestProject1
         [Fact]
         public void NetworkPacket_DetectsInvalidMetrics ()
         {
-            // Arrange
             var metrics = new SystemMetrics
             {
-                CpuUsage = 150.0, // Invalid: > 100%
-                MemoryUsage = -10.0, // Invalid: < 0%
-                ProcessesCount = -5 // Invalid: negative
+                CpuUsage = 150.0,
+                MemoryUsage = -10.0,
+                ProcessesCount = -5 
             };
 
-            // Act
             var packet = NetworkPacketFactory.CreateMetricsPacket(metrics);
 
-            // Assert
             Assert.False(packet.IsValid);
         }
     }
@@ -84,13 +75,10 @@ namespace TestProject1
             // Arrange
             string jsonData = @"{
                 ""ClientId"": ""WS-002""
-                // Status field is missing
             }";
 
-            // Act
             var result = ClientDataParser.TryParse(jsonData, out var clientInfo);
 
-            // Assert
             Assert.False(result);
             Assert.Null(clientInfo);
         }
@@ -98,13 +86,10 @@ namespace TestProject1
         [Fact]
         public void ClientDataParser_HandlesMalformedJson ()
         {
-            // Arrange
             string jsonData = "{ invalid json string }";
 
-            // Act
             var result = ClientDataParser.TryParse(jsonData, out var clientInfo);
 
-            // Assert
             Assert.False(result);
             Assert.Null(clientInfo);
         }
@@ -117,32 +102,27 @@ namespace TestProject1
         [InlineData("Reboot", true)]
         [InlineData("ClearTemp", true)]
         [InlineData("RequestHelp", true)]
-        [InlineData("TerminateProcess:", false)] // Missing process name
+        [InlineData("TerminateProcess:", false)]
         [InlineData("InvalidCommand", false)]
         [InlineData("", false)]
         [InlineData(null, false)]
-        [InlineData("TerminateProcess:system32", false)] // Restricted process
-        [InlineData("TerminateProcess:csrss.exe", false)] // Critical system process
+        [InlineData("TerminateProcess:system32", false)] 
+        [InlineData("TerminateProcess:csrss.exe", false)] 
         public void CommandValidator_ValidatesCommandsCorrectly (string command, bool expectedResult)
         {
-            // Act
             bool isValid = CommandValidator.Validate(command);
 
-            // Assert
             Assert.Equal(expectedResult, isValid);
         }
 
         [Fact]
         public void CommandValidator_ExtractsProcessNameCorrectly ()
         {
-            // Arrange
             string command = "TerminateProcess:notepad.exe";
 
-            // Act
             bool isValid = CommandValidator.Validate(command);
             string processName = CommandValidator.ExtractProcessName(command);
 
-            // Assert
             Assert.True(isValid);
             Assert.Equal("notepad.exe", processName);
         }
@@ -153,16 +133,13 @@ namespace TestProject1
         [Fact]
         public void AesEncryption_EncryptsAndDecryptsCorrectly ()
         {
-            // Arrange
             string originalText = "Critical system metric data: CPU=45%, RAM=68%";
             var key = EncryptionService.GenerateSecureKey( );
             var iv = EncryptionService.GenerateIV( );
 
-            // Act
             string encrypted = EncryptionService.Encrypt(originalText, key, iv);
             string decrypted = EncryptionService.Decrypt(encrypted, key, iv);
 
-            // Assert
             Assert.NotEqual(originalText, encrypted);
             Assert.Equal(originalText, decrypted);
             Assert.True(encrypted.Length > originalText.Length);
@@ -171,16 +148,13 @@ namespace TestProject1
         [Fact]
         public void AesEncryption_FailsWithWrongKey ()
         {
-            // Arrange
             string originalText = "Test data";
             var correctKey = EncryptionService.GenerateSecureKey( );
-            var wrongKey = EncryptionService.GenerateSecureKey( ); // Different key
+            var wrongKey = EncryptionService.GenerateSecureKey( );
             var iv = EncryptionService.GenerateIV( );
 
-            // Act
             string encrypted = EncryptionService.Encrypt(originalText, correctKey, iv);
 
-            // Assert
             Assert.Throws<CryptographicException>(() =>
                 EncryptionService.Decrypt(encrypted, wrongKey, iv));
         }
@@ -191,15 +165,12 @@ namespace TestProject1
         [InlineData("Very long message with multiple sentences and special characters: @#$%^&*()!")]
         public void AesEncryption_HandlesDifferentTextLengths (string text)
         {
-            // Arrange
             var key = EncryptionService.GenerateSecureKey( );
             var iv = EncryptionService.GenerateIV( );
 
-            // Act
             string encrypted = EncryptionService.Encrypt(text, key, iv);
             string decrypted = EncryptionService.Decrypt(encrypted, key, iv);
 
-            // Assert
             Assert.Equal(text, decrypted);
         }
     }
@@ -209,13 +180,10 @@ namespace TestProject1
         [Fact]
         public void MetricsCollector_ReturnsValidCpuUsage ()
         {
-            // Arrange
             var collector = new SystemMetricsCollector( );
 
-            // Act
             var metrics = collector.CollectMetrics( );
 
-            // Assert
             Assert.InRange(metrics.CpuUsage, 0.0, 100.0);
             Assert.InRange(metrics.MemoryUsage, 0.0, 100.0);
             Assert.True(metrics.ProcessesCount > 0);
@@ -226,13 +194,10 @@ namespace TestProject1
         [Fact]
         public void MetricsCollector_ReturnsProcessList ()
         {
-            // Arrange
             var collector = new SystemMetricsCollector( );
 
-            // Act
             var processList = collector.GetRunningProcesses( );
 
-            // Assert
             Assert.NotNull(processList);
             Assert.NotEmpty(processList);
             Assert.Contains(processList, p => p.ProcessName.Contains("svchost") ||
@@ -242,21 +207,17 @@ namespace TestProject1
         [Fact]
         public void MetricsCollector_HandlesHighLoadConditions ()
         {
-            // Arrange
             var collector = new SystemMetricsCollector( );
 
-            // Simulate multiple rapid collections
             var tasks = new List<Task<SystemMetrics>>( );
             for (int i = 0; i < 100; i++)
             {
                 tasks.Add(Task.Run(() => collector.CollectMetrics( )));
             }
 
-            // Act
             Task.WaitAll(tasks.ToArray( ));
             var results = tasks.Select(t => t.Result).ToList( );
 
-            // Assert
             Assert.All(results, m => Assert.InRange(m.CpuUsage, 0.0, 100.0));
             Assert.All(results, m => Assert.InRange(m.MemoryUsage, 0.0, 100.0));
         }
@@ -267,7 +228,6 @@ namespace TestProject1
         [Fact]
         public async Task ConnectionManager_ReconnectsAfterFailure ()
         {
-            // Arrange
             var manager = new ConnectionManager( );
             int reconnectionAttempts = 0;
             bool connectionRestored = false;
@@ -275,11 +235,9 @@ namespace TestProject1
             manager.OnReconnect += () => reconnectionAttempts++;
             manager.OnConnectionRestored += () => connectionRestored = true;
 
-            // Act
             await manager.SimulateConnectionLoss( );
-            await Task.Delay(2000); // Wait for reconnection attempts
+            await Task.Delay(2000); 
 
-            // Assert
             Assert.True(reconnectionAttempts >= 1);
             Assert.True(connectionRestored);
             Assert.True(manager.IsConnected);
@@ -288,14 +246,11 @@ namespace TestProject1
         [Fact]
         public void ConnectionManager_ValidatesIPAddress ()
         {
-            // Arrange
             var validIPs = new [ ] { "192.168.1.1", "10.0.0.1", "172.16.0.1" };
             var invalidIPs = new [ ] { "256.256.256.256", "invalid", "192.168.1.999" };
 
-            // Assert for valid IPs
             Assert.All(validIPs, ip => Assert.True(ConnectionManager.IsValidIPAddress(ip)));
 
-            // Assert for invalid IPs
             Assert.All(invalidIPs, ip => Assert.False(ConnectionManager.IsValidIPAddress(ip)));
         }
     }
@@ -305,16 +260,13 @@ namespace TestProject1
         [Fact]
         public void HelpRequestManager_ProcessesRequestCorrectly ()
         {
-            // Arrange
             var manager = new HelpRequestManager( );
             bool requestReceived = false;
 
             manager.OnHelpRequest += (clientId) => requestReceived = true;
 
-            // Act
             manager.ProcessRequest("WS-001", "User needs assistance with application");
 
-            // Assert
             Assert.True(requestReceived);
             Assert.Contains("WS-001", manager.PendingRequests);
         }
@@ -322,22 +274,18 @@ namespace TestProject1
         [Fact]
         public void HelpRequestManager_TracksRequestHistory ()
         {
-            // Arrange
             var manager = new HelpRequestManager( );
 
-            // Act
             for (int i = 0; i < 5; i++)
             {
                 manager.ProcessRequest($"WS-{i:00}", $"Request #{i}");
             }
 
-            // Assert
             Assert.Equal(5, manager.TotalRequests);
             Assert.Equal(5, manager.RequestHistory.Count);
         }
     }
 
-    // Mock classes for testing
     public class SystemMetrics
     {
         public double CpuUsage { get; set; }
@@ -356,7 +304,6 @@ namespace TestProject1
         public string IpAddress { get; set; }
     }
 
-    // Stub implementations for testing
     public static class NetworkPacketFactory
     {
         public static NetworkPacket CreateMetricsPacket (SystemMetrics metrics)
@@ -509,12 +456,12 @@ namespace TestProject1
         public List<ProcessInfo> GetRunningProcesses ()
         {
             return Process.GetProcesses( )
-                .Take(20) // Limit for testing
+                .Take(20)
                 .Select(p => new ProcessInfo
                 {
                     ProcessName = p.ProcessName,
                     Id = p.Id,
-                    MemoryUsage = p.WorkingSet64 / 1024 / 1024 // MB
+                    MemoryUsage = p.WorkingSet64 / 1024 / 1024 
                 })
                 .ToList( );
         }
@@ -539,7 +486,6 @@ namespace TestProject1
             IsConnected = false;
             await Task.Delay(500);
 
-            // Simulate reconnection attempts
             for (int i = 0; i < 3; i++)
             {
                 OnReconnect?.Invoke( );
